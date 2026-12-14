@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | Kisii University Library</title>
+    <link rel="stylesheet" href="../css/reports.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>KISII LIBRARY</h2>
+            <p>Management System</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html">Dashboard</a>
+            <a href="books.html">Book Management</a>
+            <a href="borrow.html">Borrow Books</a>
+            <a href="returns.html">Book Returns</a>
+            <a href="students.html">Students</a>
+            <a href="reports.html" class="active">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../login.html" id="logoutBtn">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p>Library performance and activity reports.</p>
+            </div>
+
+            <div class="admin-info">
+                Library Administrator
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <h2>Library Performance Overview</h2>
+            <p>
+                Monitor library resources, memberships and borrowing activities.
+            </p>
+        </section>
+
+        <!-- REPORT FILTERS -->
+        <section class="filter-card">
+
+            <div class="filter-heading">
+                <div>
+                    <h2>Report Filters</h2>
+                    <p>Select a date range to filter borrowing activities.</p>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshBtn">
+                    Refresh Data
+                </button>
+            </div>
+
+            <div class="filter-controls">
+
+                <div class="filter-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div class="filter-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <div class="filter-group filter-button-group">
+                    <label>&nbsp;</label>
+                    <button type="button" id="applyFilterBtn" class="primary-btn">
+                        Apply Filter
+                    </button>
+                </div>
+
+                <div class="filter-group filter-button-group">
+                    <label>&nbsp;</label>
+                    <button type="button" id="clearFilterBtn" class="clear-btn">
+                        Clear Filter
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="section-title">
+            <h2>Library Statistics</h2>
+            <p>Summary of the library's current records.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div>
+                    <p>Total Members</p>
+                    <h2 id="totalMembers">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div>
+                    <p>Total Borrowings</p>
+                    <h2 id="totalBorrowings">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">↩️</div>
+                <div>
+                    <p>Returned Books</p>
+                    <h2 id="returnedBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📕</div>
+                <div>
+                    <p>Outstanding Books</p>
+                    <h2 id="outstandingBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div>
+                    <p>Overdue Books</p>
+                    <h2 id="overdueBooks">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ACTIVITY SUMMARY -->
+        <section class="section-title">
+            <h2>Borrowing Activity</h2>
+            <p>Breakdown of borrowing and return activities.</p>
+        </section>
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <h3>Borrowing Status Distribution</h3>
+
+                <div class="status-chart">
+
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>Returned</span>
+                            <strong id="returnedPercentage">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-bar returned-bar" id="returnedBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>Outstanding</span>
+                            <strong id="outstandingPercentage">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-bar outstanding-bar" id="outstandingBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span>Overdue</span>
+                            <strong id="overduePercentage">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-bar overdue-bar" id="overdueBar"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="chart-note">
+                    Percentages are calculated from the filtered borrowing records.
+                </p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h3>Member Distribution</h3>
+
+                <div class="member-statistics">
+
+                    <div class="member-stat">
+                        <span>Student Members</span>
+                        <strong id="studentCount">0</strong>
+                    </div>
+
+                    <div class="member-stat">
+                        <span>Staff Members</span>
+                        <strong id="staffCount">0</strong>
+                    </div>
+
+                    <div class="member-stat">
+                        <span>Active Members</span>
+                        <strong id="activeCount">0</strong>
+                    </div>
+
+                    <div class="member-stat">
+                        <span>Inactive Members</span>
+                        <strong id="inactiveCount">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BORROWING RECORDS -->
+        <section class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Borrowing Records Report</h2>
+                    <p>Detailed records of library borrowing activities.</p>
+                </div>
+
+                <div class="report-actions">
+                    <button type="button" class="print-btn" id="printBtn">
+                        Print Report
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="table-search">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by loan ID, member ID or book ID..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="returned">Returned</option>
+                    <option value="borrowed">Outstanding</option>
+                    <option value="overdue">Overdue</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+
+                <table id="reportsTable">
+
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Member ID</th>
+                            <th>Book ID</th>
+                            <th>Borrowed Date</th>
+                            <th>Due Date</th>
+                            <th>Returned Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportsTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                Loading report records...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="report-footer">
+                <span id="recordCount">Showing 0 records</span>
+                <span id="generatedDate"></span>
+            </div>
+
+            <div id="messageBox" class="message-box"></div>
+
+        </section>
+
+        <footer class="page-footer">
+            <p>
+                Kisii University Library Management System
+                &copy; 2026
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/reports.js"></script>
+
+</body>
+</html>

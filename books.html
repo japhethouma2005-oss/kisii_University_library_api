@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Management | Kisii University Library</title>
+
+    <link rel="stylesheet" href="../css/books.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>KISII <span>LIBRARY</span></h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html">Dashboard</a>
+            <a href="books.html" class="active">Books Management</a>
+            <a href="borrow.html">Borrow Books</a>
+            <a href="returns.html">Book Returns</a>
+            <a href="students.html">Students</a>
+            <a href="reports.html">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Kisii University</p>
+            <small>Library Management System</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Books Management</h2>
+                <p>Manage the university library book inventory</p>
+            </div>
+
+            <div class="topbar-user">
+                <span>Library Administrator</span>
+            </div>
+        </header>
+
+        <!-- PAGE INTRO -->
+        <section class="page-intro">
+            <div>
+                <h1>Book Inventory</h1>
+                <p>Add, update, search and manage library books.</p>
+            </div>
+
+            <button type="button" id="openAddBook" class="primary-btn">
+                + Add New Book
+            </button>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="book-statistics">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🟢</div>
+                <div>
+                    <p>Available Copies</p>
+                    <h2 id="availableBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div>
+                    <p>Borrowed Copies</p>
+                    <h2 id="borrowedBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div>
+                    <p>Unavailable Books</p>
+                    <h2 id="unavailableBooks">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BOOK INVENTORY -->
+        <section class="inventory-section">
+
+            <div class="inventory-heading">
+                <div>
+                    <h2>Library Books</h2>
+                    <p>View and manage all registered books.</p>
+                </div>
+
+                <span id="bookCount">0 Books</span>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="book-controls">
+
+                <input
+                    type="search"
+                    id="bookSearch"
+                    placeholder="Search by title, author or ISBN..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Business">Business</option>
+                    <option value="Education">Education</option>
+                    <option value="Science">Science</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Available">Available</option>
+                    <option value="Borrowed">Borrowed</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+
+            </div>
+
+            <!-- BOOKS TABLE -->
+            <div class="table-container">
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Category</th>
+                            <th>Year</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booksTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                No books have been added yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT BOOK MODAL -->
+<div class="modal-overlay" id="bookModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Book</h2>
+                <p>Enter the book information below.</p>
+            </div>
+
+            <button type="button" id="closeBookModal" class="close-btn">
+                &times;
+            </button>
+        </div>
+
+        <form id="bookForm">
+
+            <input type="hidden" id="bookId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="bookTitle">Book Title *</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookAuthor">Author *</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookISBN">ISBN *</label>
+                    <input type="text" id="bookISBN" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookCategory">Category *</label>
+                    <select id="bookCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Business">Business</option>
+                        <option value="Education">Education</option>
+                        <option value="Science">Science</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookPublisher">Publisher</label>
+                    <input type="text" id="bookPublisher">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookYear">Publication Year *</label>
+                    <input type="number" id="bookYear" min="1000" max="2100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookQuantity">Quantity *</label>
+                    <input type="number" id="bookQuantity" min="1" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="bookDescription">Description</label>
+                    <textarea id="bookDescription" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <div id="bookMessage" class="form-message"></div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelBook" class="secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveBook" class="primary-btn">
+                    Save Book
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="../js/api.js"></script>
+<script src="../js/books.js"></script>
+
+</body>
+</html>

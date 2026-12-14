@@ -1,0 +1,167 @@
+
+/* =====================================================
+   KISII UNIVERSITY LIBRARY MANAGEMENT SYSTEM
+   REGISTRATION PAGE STYLING
+   File: css/register.css
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071e3d, #123f70, #176b87);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 620px;
+}
+
+.register-card {
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.register-card h1,
+.register-card h2 {
+    text-align: center;
+}
+
+.register-card h1 {
+    color: #123f70;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.register-card h2 {
+    color: #263746;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.register-card > p {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    color: #263746;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d6deea;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #176bba;
+    box-shadow: 0 0 0 3px rgba(23, 107, 186, 0.12);
+}
+
+.terms-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    color: #475569;
+    font-size: 14px;
+}
+
+.terms-container input {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+#registerButton {
+    width: 100%;
+    padding: 14px;
+    background: #123f70;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#registerButton:hover {
+    background: #176bba;
+    transform: translateY(-2px);
+}
+
+#registerButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.login-link {
+    margin-top: 24px;
+    color: #64748b;
+    text-align: center;
+}
+
+.register-card a {
+    color: #176bba;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-card a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.message.error {
+    display: block;
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+@media (max-width: 600px) {
+    .register-card {
+        padding: 27px 20px;
+    }
+
+    .register-card h1 {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Returns | Kisii University Library</title>
+    <link rel="stylesheet" href="../css/returns.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>KISII LIBRARY</h2>
+            <p>Management System</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html">Dashboard</a>
+            <a href="book.html">Book Management</a>
+            <a href="borrow.html">Borrow Books</a>
+            <a href="returns.html" class="active">Book Returns</a>
+            <a href="students.html">Students</a>
+            <a href="reports.html">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../login.html" id="logoutBtn">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Book Returns Management</h1>
+                <p>Manage returned books and outstanding loans.</p>
+            </div>
+
+            <div class="admin-info">
+                <span>Library Administrator</span>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Returns Overview</h2>
+            <p>Monitor borrowed books, overdue books and completed returns.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <p>Total Borrowings</p>
+                    <h2 id="totalBorrowings">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">↩️</div>
+                <div>
+                    <p>Returned Books</p>
+                    <h2 id="returnedBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div>
+                    <p>Outstanding Books</p>
+                    <h2 id="outstandingBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div>
+                    <p>Overdue Books</p>
+                    <h2 id="overdueBooks">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Borrowing Records</h2>
+                    <p>View and process book returns.</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    Refresh Records
+                </button>
+            </div>
+
+            <div class="filter-section">
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by loan ID, student ID or book ID..."
+                    >
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all">All Records</option>
+                    <option value="borrowed">Borrowed</option>
+                    <option value="overdue">Overdue</option>
+                    <option value="returned">Returned</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Student ID</th>
+                            <th>Book ID</th>
+                            <th>Borrowed Date</th>
+                            <th>Due Date</th>
+                            <th>Returned Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="returnsTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                Loading borrowing records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="messageBox" class="message-box"></div>
+
+        </section>
+
+        <footer class="page-footer">
+            <p>
+                Kisii University Library Management System
+                &copy; 2026
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/returns.js"></script>
+
+</body>
+</html>
