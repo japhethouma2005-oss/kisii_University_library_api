@@ -1,1 +1,1 @@
-# kisii_University_library_api
+# Kisii University Library Management System
