@@ -1,262 +1,207 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard | Kisii University Library Management System</title>
 
-    <!-- DASHBOARD STYLESHEET -->
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <div class="dashboard-container">
+<div class="dashboard-container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <aside class="sidebar">
 
-            <div class="sidebar-header">
-                <h2>KISII UNIVERSITY</h2>
-                <p>Library Management System</p>
+        <div class="sidebar-header">
+            <h2>KISII UNIVERSITY</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="sidebar-navigation">
+            <a href="./index.html" class="nav-link active">Dashboard</a>
+            <a href="./books.html" class="nav-link">Books Management</a>
+            <a href="./borrow.html" class="nav-link">Borrow Books</a>
+            <a href="./returns.html" class="nav-link">Book Returns</a>
+            <a href="./students.html" class="nav-link">Students Management</a>
+            <a href="./reports.html" class="nav-link">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="./login.html" id="logoutLink" class="logout-link">Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Kisii University Library Management System</p>
             </div>
 
-            <nav class="sidebar-navigation">
-
-                <a href="./index.html" class="nav-link active">
-                    Dashboard
-                </a>
-
-                <a href="./pages/books.html" class="nav-link">
-                    Books Management
-                </a>
-
-                <a href="./pages/borrow.html" class="nav-link">
-                    Borrow Books
-                </a>
-
-                <a href="./pages/returns.html" class="nav-link">
-                    Book Returns
-                </a>
-
-                <a href="./pages/students.html" class="nav-link">
-                    Students Management
-                </a>
-
-                <a href="./pages/reports.html" class="nav-link">
-                    Reports
-                </a>
-
-            </nav>
-
-            <div class="sidebar-footer">
-
-                <a href="./pages/login.html" id="logoutLink" class="logout-link">
-                    Logout
-                </a>
-
-            </div>
-
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <!-- TOP BAR -->
-            <header class="topbar">
-
+            <div class="user-information">
+                <div class="user-avatar">KU</div>
                 <div>
-                    <h1>Dashboard</h1>
-                    <p>Welcome to Kisii University Library Management System</p>
+                    <h3 id="dashboardUserName">Library User</h3>
+                    <p id="dashboardUserRole">User</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Library Overview</h2>
+            <p>
+                Monitor books, borrowing activities, returns and
+                student library services from one place.
+            </p>
+        </section>
+
+        <section class="statistics-section">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">--</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div>
+                    <p>Available Books</p>
+                    <h2 id="availableBooks">--</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📕</div>
+                <div>
+                    <p>Borrowed Books</p>
+                    <h2 id="borrowedBooks">--</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div>
+                    <p>Overdue Books</p>
+                    <h2 id="overdueBooks">--</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recently Added Books</h2>
+                    <p>Latest books available in the library</p>
                 </div>
 
-                <div class="user-information">
+                <a href="./books.html">View All Books</a>
+            </div>
 
-                    <div class="user-avatar">
-                        KU
-                    </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
 
-                    <div>
-                        <h3 id="dashboardUserName">Library User</h3>
-                        <p id="dashboardUserRole">User</p>
-                    </div>
+                    <tbody id="recentBooksTable">
+                        <tr>
+                            <td colspan="4">Loading books...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Library Activities</h2>
+                    <p>Latest borrowing and returning activities</p>
                 </div>
+            </div>
 
-            </header>
+            <div id="recentActivity" class="activity-container">
+                <p>Loading recent activities...</p>
+            </div>
 
-            <!-- DASHBOARD INTRODUCTION -->
-            <section class="welcome-section">
+        </section>
 
-                <h2>Library Overview</h2>
+        <section class="dashboard-section">
 
-                <p>
-                    Monitor books, borrowing activities, returns and
-                    student library services from one place.
-                </p>
-
-            </section>
-
-            <!-- STATISTICS -->
-            <section class="statistics-section">
-
-                <div class="stat-card">
-                    <div class="stat-icon">📚</div>
-                    <div>
-                        <p>Total Books</p>
-                        <h2 id="totalBooks">--</h2>
-                    </div>
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Access frequently used library functions</p>
                 </div>
+            </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon">📖</div>
-                    <div>
-                        <p>Available Books</p>
-                        <h2 id="availableBooks">--</h2>
-                    </div>
-                </div>
+            <div class="quick-actions">
 
-                <div class="stat-card">
-                    <div class="stat-icon">📕</div>
-                    <div>
-                        <p>Borrowed Books</p>
-                        <h2 id="borrowedBooks">--</h2>
-                    </div>
-                </div>
+                <a href="./books.html" class="quick-action-card">
+                    <span>📚</span>
+                    <h3>Manage Books</h3>
+                    <p>Add, view and update library books.</p>
+                </a>
 
-                <div class="stat-card">
-                    <div class="stat-icon">⏰</div>
-                    <div>
-                        <p>Overdue Books</p>
-                        <h2 id="overdueBooks">--</h2>
-                    </div>
-                </div>
+                <a href="./borrow.html" class="quick-action-card">
+                    <span>📖</span>
+                    <h3>Borrow Books</h3>
+                    <p>Record student book borrowing.</p>
+                </a>
 
-            </section>
+                <a href="./returns.html" class="quick-action-card">
+                    <span>↩️</span>
+                    <h3>Book Returns</h3>
+                    <p>Manage returned library books.</p>
+                </a>
 
-            <!-- RECENT BOOKS -->
-            <section class="dashboard-section">
+                <a href="./students.html" class="quick-action-card">
+                    <span>🎓</span>
+                    <h3>Students</h3>
+                    <p>Manage registered library members.</p>
+                </a>
 
-                <div class="section-heading">
-                    <div>
-                        <h2>Recently Added Books</h2>
-                        <p>Latest books available in the library</p>
-                    </div>
+                <a href="./reports.html" class="quick-action-card">
+                    <span>📊</span>
+                    <h3>Reports</h3>
+                    <p>View library statistics and reports.</p>
+                </a>
 
-                    <a href="./pages/books.html">View All Books</a>
-                </div>
+            </div>
 
-                <div class="table-container">
+        </section>
 
-                    <table>
+        <footer class="dashboard-footer">
+            <p>
+                &copy; 2026 Kisii University Library Management System.
+                All rights reserved.
+            </p>
+        </footer>
 
-                        <thead>
-                            <tr>
-                                <th>Book Title</th>
-                                <th>Author</th>
-                                <th>ISBN</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
+    </main>
 
-                        <tbody id="recentBooksTable">
+</div>
 
-                            <tr>
-                                <td colspan="4">
-                                    Loading books...
-                                </td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
-            <!-- RECENT ACTIVITIES -->
-            <section class="dashboard-section">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>Recent Library Activities</h2>
-                        <p>Latest borrowing and returning activities</p>
-                    </div>
-                </div>
-
-                <div id="recentActivity" class="activity-container">
-                    <p>Loading recent activities...</p>
-                </div>
-
-            </section>
-
-            <!-- QUICK ACTIONS -->
-            <section class="dashboard-section">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>Quick Actions</h2>
-                        <p>Access frequently used library functions</p>
-                    </div>
-                </div>
-
-                <div class="quick-actions">
-
-                    <a href="./pages/books.html" class="quick-action-card">
-                        <span>📚</span>
-                        <h3>Manage Books</h3>
-                        <p>Add, view and update library books.</p>
-                    </a>
-
-                    <a href="./pages/borrow.html" class="quick-action-card">
-                        <span>📖</span>
-                        <h3>Borrow Books</h3>
-                        <p>Record student book borrowing.</p>
-                    </a>
-
-                    <a href="./pages/returns.html" class="quick-action-card">
-                        <span>↩️</span>
-                        <h3>Book Returns</h3>
-                        <p>Manage returned library books.</p>
-                    </a>
-
-                    <a href="./pages/students.html" class="quick-action-card">
-                        <span>🎓</span>
-                        <h3>Students</h3>
-                        <p>Manage registered library members.</p>
-                    </a>
-
-                    <a href="./pages/reports.html" class="quick-action-card">
-                        <span>📊</span>
-                        <h3>Reports</h3>
-                        <p>View library statistics and reports.</p>
-                    </a>
-
-                </div>
-
-            </section>
-
-            <!-- FOOTER -->
-            <footer class="dashboard-footer">
-
-                <p>
-                    &copy; 2026 Kisii University Library Management System.
-                    All rights reserved.
-                </p>
-
-            </footer>
-
-        </main>
-
-    </div>
-
-    <!-- JAVASCRIPT FILES -->
-    <script src="./css/js/api.js"></script>
-    <script src="./css/js/app.js"></script>
+<script src="./api.js"></script>
+<script src="./app.js"></script>
 
 </body>
 </html>
